@@ -9,13 +9,46 @@
     --bg: #f5f6f8;
     --card: #ffffff;
     --ink: #1f2733;
+    --ink-strong: #1f2733;
     --muted: #7a8699;
     --line: #e6e9ef;
+    --field: #fafbfc;
+    --hover: #eef1f5;
     --accent: #3b6fe0;
     --accent-soft: #eaf0fd;
+    --on-accent: #ffffff;
     --green: #1e9e5a;
     --green-soft: #e6f6ee;
+    --shadow: rgba(20, 30, 50, 0.08);
     --sidebar-w: 300px;
+  }
+  /* Dark theme */
+  body.dark {
+    --bg: #0f141b;
+    --card: #171e28;
+    --ink: #e6ebf2;
+    --ink-strong: #f2f6fb;
+    --muted: #8b98ab;
+    --line: #26303d;
+    --field: #1d2530;
+    --hover: #232d3a;
+    --accent: #6d9cf5;
+    --accent-soft: #1d2b45;
+    --on-accent: #ffffff;
+    --green: #4cc38a;
+    --green-soft: #16301f;
+    --shadow: rgba(0, 0, 0, 0.45);
+  }
+  /* Dark-theme overrides for status badges & soft panels */
+  body.dark .btn-star.starred { background: #2a2415; border-color: #f0b45b; color: #f0b45b; }
+  body.dark .btn-star.weak { background: #301c18; border-color: #e0553b; color: #f07b5b; }
+  body.dark .home-card { background: linear-gradient(135deg, #1a2330, #171e28); }
+  body.dark .ch-intro-card { background: linear-gradient(135deg, #1a2330, #171e28); }
+  body.dark .logic-card, body.dark .sql-card { border-color: var(--line); }
+  body.dark .search-hit mark { background: #5a4a1a; color: #ffe08a; }
+  body.dark .eg, body.dark .def { color: var(--muted); }
+  body.dark pre.code, body.dark .answer .code {
+    background: #0d1219; border-color: var(--line); color: #cfe0ff;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; height: auto; min-height: 100%; }
@@ -26,13 +59,19 @@
     line-height: 1.6;
     overflow-x: hidden;
     overflow-y: auto;
+    transition: background .3s ease, color .3s ease;
   }
   .app { display: flex; min-height: 100vh; min-height: 100dvh; }
+  /* Smooth theme transition on major surfaces */
+  .sidebar, .main, .q-card, .home-card, .ch-tile, .ch-intro-card, .quote-card,
+  .topbar, .def-jump-wrap, .def-group-title, .section-note, .crumb {
+    transition: background .3s ease, border-color .3s ease, color .3s ease;
+  }
 
   /* Sidebar */
   .sidebar {
     width: var(--sidebar-w);
-    background: #ffffff;
+    background: var(--card);
     border-right: 1px solid var(--line);
     position: fixed;
     top: 0; left: 0; bottom: 0;
@@ -49,7 +88,7 @@
   .sidebar-head .sub { font-size: 12px; color: var(--muted); }
   .progress-mini { margin-top: 10px; font-size: 12px; color: var(--muted); }
   .progress-bar-mini {
-    height: 6px; background: #eef1f5; border-radius: 4px; overflow: hidden; margin-top: 6px;
+    height: 6px; background: var(--hover); border-radius: 4px; overflow: hidden; margin-top: 6px;
   }
   .progress-bar-mini i {
     display: block; height: 100%; background: var(--accent); width: 0; transition: width .3s;
@@ -57,7 +96,7 @@
   .random-btn {
     display: block; width: 100%; margin-top: 12px; border: none; border-radius: 9px;
     padding: 10px 12px; cursor: pointer; font-size: 14px; font-weight: 700;
-    color: #fff; background: linear-gradient(135deg, #f0932b, #eb6b34);
+    color: var(--on-accent); background: linear-gradient(135deg, #f0932b, #eb6b34);
     transition: transform .05s, filter .15s;
   }
   .random-btn:hover { filter: brightness(1.06); }
@@ -70,7 +109,7 @@
     border-top: 1px solid var(--line);
   }
   .nav-tool-btn {
-    flex: 1; border: 1px solid var(--line); background: #fafbfc; border-radius: 8px;
+    flex: 1; border: 1px solid var(--line); background: var(--field); border-radius: 8px;
     padding: 7px 0; cursor: pointer; font-size: 12px; color: var(--muted); font-weight: 600;
     transition: background .15s, color .15s, border-color .15s;
   }
@@ -83,7 +122,7 @@
     font-size: 14px; color: var(--ink); font-weight: 700; text-align: left;
     transition: background .15s;
   }
-  .chapter-btn:hover { background: #f2f4f8; }
+  .chapter-btn:hover { background: var(--hover); }
   .chapter-btn .caret {
     display: inline-block; width: 14px; margin-right: 6px; color: var(--muted);
     transition: transform .18s; font-size: 11px;
@@ -106,11 +145,11 @@
     padding: 8px 12px 8px 34px; margin: 1px 0; border-radius: 8px; cursor: pointer;
     font-size: 13px; color: var(--ink); font-weight: 500; transition: background .15s;
   }
-  .section-item:hover { background: #f2f4f8; }
+  .section-item:hover { background: var(--hover); }
   .section-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
   .section-item .done-dot {
     display: inline-block; width: 7px; height: 7px; border-radius: 50%;
-    background: #d5dbe4; margin-right: 8px; vertical-align: middle;
+    background: var(--line); margin-right: 8px; vertical-align: middle;
   }
   .section-item.done .done-dot { background: var(--green); }
   .section-item .count { float: right; font-size: 11px; color: var(--muted); font-weight: 400; }
@@ -128,6 +167,12 @@
   .q-card {
     background: var(--card); border: 1px solid var(--line); border-radius: 14px;
     padding: 20px 22px; margin-bottom: 18px;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .q-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px var(--shadow);
+    border-color: var(--accent-soft);
   }
   .q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
   .q-label { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .5px; text-transform: uppercase; }
@@ -135,35 +180,35 @@
   textarea {
     width: 100%; min-height: 88px; margin-top: 14px; padding: 12px 14px;
     border: 1.5px solid var(--line); border-radius: 10px; font-family: inherit;
-    font-size: 14px; color: var(--ink); resize: vertical; background: #fafbfc;
+    font-size: 14px; color: var(--ink); resize: vertical; background: var(--field);
     transition: border-color .15s, background .15s;
   }
-  textarea:focus { outline: none; border-color: var(--accent); background: #fff; }
+  textarea:focus { outline: none; border-color: var(--accent); background: var(--card); }
   .q-actions { display: flex; gap: 10px; margin-top: 14px; align-items: center; flex-wrap: wrap; }
   .btn {
     border: none; border-radius: 9px; padding: 9px 16px; font-size: 14px; font-weight: 600;
     cursor: pointer; transition: background .15s, transform .05s;
   }
   .btn:active { transform: scale(.98); }
-  .btn-reveal { background: var(--accent); color: #fff; }
+  .btn-reveal { background: var(--accent); color: var(--on-accent); }
   .btn-reveal:hover { background: #2f5fcb; }
-  .btn-hide { background: #eef1f5; color: var(--ink); }
-  .btn-hide:hover { background: #e2e6ec; }
-  .btn-hide:disabled { opacity: .4; cursor: not-allowed; background: #eef1f5; }
+  .btn-hide { background: var(--hover); color: var(--ink); }
+  .btn-hide:hover { background: var(--hover); }
+  .btn-hide:disabled { opacity: .4; cursor: not-allowed; background: var(--hover); }
   .btn-star {
-    margin-left: auto; background: none; border: 1.5px solid #e2e6ec; border-radius: 9px;
+    margin-left: auto; background: none; border: 1.5px solid var(--hover); border-radius: 9px;
     padding: 7px 13px; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer;
     transition: all .15s; display: inline-flex; align-items: center; gap: 5px;
   }
   .btn-star:hover { border-color: #f0b45b; color: #d98a1f; }
   .btn-star.starred { background: #fdf3e3; border-color: #f0b45b; color: #d98a1f; }
   .btn-star.weak { background: #fdecea; border-color: #e0553b; color: #c73e28; }
-  .btn-star.readonly { background: #eaf0fd; border-color: var(--accent); color: var(--accent); }
+  .btn-star.readonly { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
   /* Next section / next chapter navigation */
   .next-nav { display: flex; justify-content: center; margin: 26px 0 8px; }
   .btn-next {
-    background: var(--accent); color: #fff; padding: 12px 26px; font-size: 15px;
+    background: var(--accent); color: var(--on-accent); padding: 12px 26px; font-size: 15px;
     border-radius: 12px; box-shadow: 0 4px 14px rgba(60,100,220,.25);
   }
   .btn-next:hover { background: #2f5fcb; }
@@ -172,7 +217,7 @@
   /* Search feature */
   .search-box {
     position: sticky; top: 0; z-index: 5;
-    background: #fff; padding: 12px 0 10px; border-bottom: 1px solid var(--line);
+    background: var(--card); padding: 12px 0 10px; border-bottom: 1px solid var(--line);
   }
   .search-input-wrap {
     display: flex; align-items: center; gap: 8px;
@@ -189,7 +234,7 @@
     border: none; background: none; color: var(--muted); font-size: 16px;
     cursor: pointer; padding: 4px 6px; border-radius: 6px; display: none;
   }
-  .search-input-wrap .s-clear:hover { background: #eef1f5; color: var(--ink); }
+  .search-input-wrap .s-clear:hover { background: var(--hover); color: var(--ink); }
   .search-hint { font-size: 12px; color: var(--muted); margin: 6px 2px 0; }
   .search-hit mark {
     background: #ffe08a; color: inherit; padding: 0 1px; border-radius: 3px;
@@ -199,7 +244,7 @@
   /* Chapter jump navigation (definitions summary) */
   .def-jump-wrap {
     position: sticky; top: 0; z-index: 6;
-    background: #fff; border-bottom: 1px solid var(--line);
+    background: var(--card); border-bottom: 1px solid var(--line);
     padding: 10px 0 12px; margin: 0 0 6px;
   }
   .def-jump-arrow { display: none; }
@@ -208,7 +253,7 @@
   }
   .def-jump-btn {
     display: inline-flex; align-items: center; gap: 6px; justify-content: flex-start;
-    border: 1.5px solid var(--line); background: #fff; border-radius: 10px;
+    border: 1.5px solid var(--line); background: var(--card); border-radius: 10px;
     padding: 8px 10px; font-size: 12.5px; font-weight: 700; color: var(--muted);
     cursor: pointer; transition: all .15s; white-space: nowrap; overflow: hidden;
     min-width: 0;
@@ -231,27 +276,27 @@
 
   .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip {
-    border: 1.5px solid var(--line); background: #fff; border-radius: 20px;
+    border: 1.5px solid var(--line); background: var(--card); border-radius: 20px;
     padding: 4px 12px; font-size: 12px; font-weight: 600; color: var(--muted);
     cursor: pointer; transition: all .15s;
   }
   .chip:hover { border-color: var(--accent); color: var(--accent); }
-  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
   /* Definitions summary */
   .def-group-title {
     display: flex; align-items: center; gap: 12px; margin: 26px 0 14px;
     padding: 12px 16px; border-radius: 14px;
     background: linear-gradient(135deg, var(--tint1, #3b6fe0), var(--tint2, #5b9df0));
-    color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.12);
+    color: var(--on-accent); box-shadow: 0 4px 14px rgba(0,0,0,.12);
   }
   .def-group-title .g-badge {
     flex: none; width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,.22);
-    color: #fff; font-size: 17px; font-weight: 800; display: inline-flex;
+    color: var(--on-accent); font-size: 17px; font-weight: 800; display: inline-flex;
     align-items: center; justify-content: center;
   }
   .def-group-title .g-ico {
-    flex: none; width: 38px; height: 38px; border-radius: 10px; background: #fff;
+    flex: none; width: 38px; height: 38px; border-radius: 10px; background: var(--card);
     display: inline-flex; align-items: center; justify-content: center; overflow: hidden;
   }
   .def-group-title .g-ico svg { width: 30px; height: 30px; }
@@ -267,11 +312,11 @@
   }
   .weak-first-toggle .wf-track {
     display: inline-block; width: 38px; height: 21px; border-radius: 11px;
-    background: #d5dae2; position: relative; transition: background .2s;
+    background: var(--line); position: relative; transition: background .2s;
   }
   .weak-first-toggle .wf-thumb {
     position: absolute; top: 2px; left: 2px; width: 17px; height: 17px; border-radius: 50%;
-    background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .2s;
+    background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .2s;
   }
   .weak-first-toggle.on .wf-track { background: #e0553b; }
   .weak-first-toggle.on .wf-thumb { left: 19px; }
@@ -279,7 +324,7 @@
   .reveal-all-bar {
     display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
     padding: 10px 14px; margin: 0 0 14px; border: 1px solid var(--line);
-    border-radius: 12px; background: #fafbfc;
+    border-radius: 12px; background: var(--field);
   }
   .reveal-all-btn {
     display: inline-flex; align-items: center; gap: 8px; border: none; background: none;
@@ -287,11 +332,11 @@
   }
   .reveal-all-btn .ra-track {
     display: inline-block; width: 40px; height: 22px; border-radius: 11px;
-    background: #d5dae2; position: relative; transition: background .2s; flex: none;
+    background: var(--line); position: relative; transition: background .2s; flex: none;
   }
   .reveal-all-btn .ra-thumb {
     position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%;
-    background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .2s;
+    background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .2s;
   }
   .reveal-all-btn.on .ra-track { background: var(--accent); }
   .reveal-all-btn.on .ra-thumb { left: 20px; }
@@ -300,7 +345,7 @@
 
   .quiz-start-card {
     text-align: center; padding: 36px 24px; border: 1px solid var(--line); border-radius: 16px;
-    background: #fafbfc;
+    background: var(--field);
   }
   .quiz-start-emoji { font-size: 52px; margin-bottom: 8px; }
   .quiz-start-title { font-size: 20px; font-weight: 800; color: var(--ink); margin-bottom: 18px; }
@@ -312,11 +357,11 @@
 
   .quiz-progress {
     border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px;
-    background: #fafbfc;
+    background: var(--field);
   }
   .quiz-progress-text { font-size: 13px; color: var(--ink); margin-bottom: 8px; }
   .quiz-progress-bar {
-    height: 8px; border-radius: 5px; background: #e6eaf0; overflow: hidden;
+    height: 8px; border-radius: 5px; background: var(--line); overflow: hidden;
   }
   .quiz-progress-bar i {
     display: block; height: 100%; background: var(--accent); transition: width .3s;
@@ -327,7 +372,12 @@
     display: none; margin-top: 16px; padding: 16px 18px; border-radius: 10px;
     background: var(--green-soft); border: 1px solid #cdeedc;
   }
-  .answer.open { display: block; }
+  body.dark .answer { border-color: #2a4a36; }
+  .answer.open { display: block; animation: answerIn .28s ease; }
+  @keyframes answerIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
   .answer .a-label {
     font-size: 12px; font-weight: 700; color: var(--green); margin-bottom: 8px;
     letter-spacing: .5px; text-transform: uppercase;
@@ -337,11 +387,12 @@
   .answer li .term { font-weight: 600; color: #146c3e; }
   .answer p { margin: 6px 0; font-size: 14px; }
   .answer .def { font-weight: 600; color: #146c3e; }
-  .answer .eg { color: #5b6b7c; font-size: 13px; font-style: italic; }
-  .answer .code { font-family: "SF Mono", Consolas, monospace; background: #fff; border: 1px solid #e0e6ee; padding: 0 5px; border-radius: 4px; font-size: 13px; }
+  body.dark .answer li .term, body.dark .answer .def { color: #6cc09a; }
+  .answer .eg { color: var(--muted); font-size: 13px; font-style: italic; }
+  .answer .code { font-family: "SF Mono", Consolas, monospace; background: var(--card); border: 1px solid var(--line); padding: 0 5px; border-radius: 4px; font-size: 13px; }
 
   .section-note {
-    font-size: 13px; color: var(--muted); background: #fafbfc; border: 1px dashed var(--line);
+    font-size: 13px; color: var(--muted); background: var(--field); border: 1px dashed var(--line);
     border-radius: 10px; padding: 10px 14px; margin-bottom: 18px;
   }
 
@@ -352,13 +403,13 @@
     font-size: 14px; color: var(--ink); font-weight: 700; text-align: left;
     transition: background .15s;
   }
-  .home-btn:hover { background: #f2f4f8; }
+  .home-btn:hover { background: var(--hover); }
   .home-btn.active { background: var(--accent-soft); color: var(--accent); }
   .home-btn .home-ico { display: inline-block; width: 14px; margin-right: 6px; }
 
   .readmode-btn {
     display: flex; align-items: center; width: 100%; border: 1.5px solid var(--line);
-    background: #fafbfc; border-radius: 9px; padding: 10px 12px; cursor: pointer;
+    background: var(--field); border-radius: 9px; padding: 10px 12px; cursor: pointer;
     font-size: 13px; color: var(--ink); font-weight: 600; text-align: left;
     transition: background .15s, border-color .15s;
   }
@@ -366,18 +417,18 @@
   .readmode-btn.on { background: var(--accent-soft); border-color: var(--accent); }
   .switch {
     margin-left: auto; flex: none; width: 36px; height: 20px; border-radius: 20px;
-    background: #d5dbe4; position: relative; transition: background .2s;
+    background: var(--line); position: relative; transition: background .2s;
   }
   .switch::after {
     content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
-    border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 2px rgba(0,0,0,.2);
+    border-radius: 50%; background: var(--card); transition: transform .2s; box-shadow: 0 1px 2px rgba(0,0,0,.2);
   }
   .readmode-btn.on .switch { background: var(--accent); }
   .readmode-btn.on .switch::after { transform: translateX(16px); }
 
   .home-hero {
     background: linear-gradient(135deg, #3b6fe0, #5b8def);
-    color: #fff; border-radius: 16px; padding: 34px 32px; margin-bottom: 22px;
+    color: var(--on-accent); border-radius: 16px; padding: 34px 32px; margin-bottom: 22px;
   }
   .home-hero h2 { font-size: 26px; margin: 0 0 10px; }
   .home-hero p { margin: 6px 0; font-size: 15px; opacity: .95; line-height: 1.7; }
@@ -391,15 +442,15 @@
     padding: 22px 24px; margin-bottom: 18px;
   }
   .home-card h3 { font-size: 17px; margin: 0 0 12px; }
-  .home-card p { margin: 6px 0; font-size: 14px; color: #3a4557; }
+  .home-card p { margin: 6px 0; font-size: 14px; color: var(--muted); }
   .home-card ul { margin: 8px 0; padding-left: 22px; }
-  .home-card li { margin: 6px 0; font-size: 14px; color: #3a4557; }
+  .home-card li { margin: 6px 0; font-size: 14px; color: var(--muted); }
   .home-card .step {
     display: flex; gap: 12px; align-items: flex-start; margin: 10px 0;
   }
   .home-card .step-num {
     flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
-    color: #fff; font-size: 14px; font-weight: 700; display: flex; align-items: center;
+    color: var(--on-accent); font-size: 14px; font-weight: 700; display: flex; align-items: center;
     justify-content: center; margin-top: 2px;
   }
   .home-card .step b { color: var(--ink); }
@@ -408,12 +459,13 @@
     border: 1px solid var(--line); border-radius: 14px;
     padding: 22px 26px; margin-bottom: 18px; position: relative;
   }
+  body.dark .quote-card { background: linear-gradient(135deg, #1d2b45, #171e28); }
   .quote-card .quote-mark {
     font-size: 40px; line-height: 1; color: var(--accent); opacity: .3;
     font-family: Georgia, serif; position: absolute; top: 10px; left: 14px;
   }
   .quote-card .quote-text {
-    font-size: 16px; line-height: 1.8; color: #2b3a55; margin: 0 0 8px;
+    font-size: 16px; line-height: 1.8; color: var(--ink-strong); margin: 0 0 8px;
     padding-left: 34px; font-style: italic;
   }
   .quote-card .quote-author {
@@ -422,14 +474,14 @@
   .quote-card .quote-author b { color: var(--accent); font-weight: 700; }
   .quote-nav { display: flex; gap: 8px; margin-top: 12px; padding-left: 34px; }
   .quote-dot {
-    width: 8px; height: 8px; border-radius: 50%; background: #d4dbe8; cursor: pointer;
+    width: 8px; height: 8px; border-radius: 50%; background: var(--line); cursor: pointer;
     border: none; padding: 0; transition: background .15s, transform .15s;
   }
   .quote-dot.on { background: var(--accent); transform: scale(1.3); }
   .ch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
   .ch-tile {
     border: 1px solid var(--line); border-radius: 14px; padding: 18px 16px 16px; cursor: pointer;
-    background: #fafbfc; transition: border-color .15s, background .15s, transform .05s, box-shadow .15s; text-align: left;
+    background: var(--field); transition: border-color .15s, background .15s, transform .05s, box-shadow .15s; text-align: left;
   }
   .ch-tile:hover { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 6px 18px rgba(59,111,224,.12); }
   .ch-tile:active { transform: scale(.98); }
@@ -445,7 +497,7 @@
   /* Chapter banner in main content (section view) */
   .ch-banner {
     display: flex; align-items: center; gap: 18px; border-radius: 16px;
-    padding: 22px 24px; margin-bottom: 18px; color: #fff;
+    padding: 22px 24px; margin-bottom: 18px; color: var(--on-accent);
     background: linear-gradient(135deg, var(--tint1), var(--tint2));
   }
   .ch-banner .b-ico { flex: none; width: 56px; height: 56px; border-radius: 14px; background: rgba(255,255,255,.22); display: flex; align-items: center; justify-content: center; }
@@ -461,7 +513,7 @@
   .ch-hero svg { display: block; width: 100%; height: 200px; }
   .ch-hero .hero-overlay {
     position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 20px;
-    background: linear-gradient(transparent, rgba(0,0,0,.35)); color: #fff;
+    background: linear-gradient(transparent, rgba(0,0,0,.35)); color: var(--on-accent);
   }
   .ch-hero .hero-overlay h2 { margin: 0; font-size: 19px; font-weight: 800; }
   .ch-hero .hero-overlay p { margin: 2px 0 0; font-size: 13px; opacity: .95; }
@@ -473,21 +525,21 @@
   }
   .ch-intro-card h3 { font-size: 17px; margin: 0 0 12px; }
   .ch-intro-card .intro-zh {
-    font-size: 15px; line-height: 1.9; color: #33404f; margin: 0;
+    font-size: 15px; line-height: 1.9; color: var(--ink-strong); margin: 0;
   }
   .ch-intro-card .intro-zh b { color: var(--accent); }
 
   /* Logic gates content-only cards */
   .logic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }  .logic-card {
     border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 14px;
-    background: #fafbfc; transition: border-color .15s, box-shadow .15s;
+    background: var(--field); transition: border-color .15s, box-shadow .15s;
   }
   .logic-card:hover { border-color: var(--accent); box-shadow: 0 4px 14px rgba(59,111,224,.10); }
   .logic-card .logic-name { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
-  .logic-card .logic-desc { font-size: 13px; color: #3a4557; line-height: 1.6; }
+  .logic-card .logic-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
   .logic-card .logic-sym {
     margin-top: 12px; display: flex; align-items: center; justify-content: center;
-    background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px;
   }
   .logic-card .logic-sym svg { display: block; }
   .logic-card .logic-table {
@@ -495,10 +547,10 @@
   }
   .logic-card .logic-table th, .logic-card .logic-table td {
     border: 1px solid var(--line); padding: 3px 0; text-align: center;
-    font-family: Consolas, monospace; color: #2b3a55;
+    font-family: Consolas, monospace; color: var(--ink);
   }
   .logic-card .logic-table th { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
-  .logic-card .logic-table td { background: #fff; }
+  .logic-card .logic-table td { background: var(--card); }
   .logic-card .logic-table td.one { color: #1e9e5a; font-weight: 700; }
 
   /* SQL content-only sections */
@@ -508,28 +560,29 @@
     padding-left: 10px; border-left: 3px solid var(--accent);
   }
   .sql-card {
-    background: #f7f9fc; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--field); border: 1px solid var(--line); border-radius: 10px;
     padding: 14px 16px; margin-bottom: 10px;
   }
   .sql-card .sql-label { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
   .sql-card pre {
     margin: 0; font-family: Consolas, "Courier New", monospace; font-size: 13px;
-    line-height: 1.7; color: #2b3a55; white-space: pre-wrap; word-break: break-word;
+    line-height: 1.7; color: var(--ink); white-space: pre-wrap; word-break: break-word;
   }
   .sql-card pre .k { color: #9b3dd0; font-weight: 700; }
-  .sql-card pre .cmt { color: #8a99ab; font-style: italic; }
-  .sql-card .sql-note { font-size: 12px; color: #6a7a8f; margin-top: 6px; line-height: 1.6; }
+  body.dark .sql-card pre .k { color: #c09bf0; }
+  .sql-card pre .cmt { color: var(--muted); font-style: italic; }
+  .sql-card .sql-note { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
 
   .ch-section-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .ch-section-pill {
     display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line);
-    background: #fafbfc; border-radius: 20px; padding: 6px 12px; font-size: 13px;
+    background: var(--field); border-radius: 20px; padding: 6px 12px; font-size: 13px;
     cursor: pointer; color: var(--ink); transition: background .15s, border-color .15s;
   }
   .ch-section-pill:hover { border-color: var(--accent); background: var(--accent-soft); }
   .ch-section-pill .pill-num {
     width: 20px; height: 20px; border-radius: 50%; background: var(--accent);
-    color: #fff; font-size: 11px; display: inline-flex; align-items: center; justify-content: center;
+    color: var(--on-accent); font-size: 11px; display: inline-flex; align-items: center; justify-content: center;
   }
 
   /* Mind map (CSS tree layout) */
@@ -540,7 +593,7 @@
     text-align: center; position: relative;
   }
   .mm-root {
-    background: linear-gradient(135deg, var(--accent), #5b8def); color: #fff;
+    background: linear-gradient(135deg, var(--accent), #5b8def); color: var(--on-accent);
     border-radius: 12px; padding: 12px 20px; font-size: 15px; font-weight: 700;
     display: inline-block; box-shadow: 0 4px 12px rgba(59,111,224,.25);
   }
@@ -552,10 +605,10 @@
   .mm-branch { display: flex; flex-direction: column; align-items: center; position: relative; }
   .mm-branch::before {
     content: ''; position: absolute; top: -12px; left: 50%; width: 2px; height: 12px;
-    background: #c3cbdb;
+    background: var(--line);
   }
   .mm-leaf {
-    background: #fff; border: 1.5px solid var(--line); border-radius: 10px;
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 10px;
     padding: 9px 14px; font-size: 13px; color: var(--ink); cursor: pointer;
     transition: border-color .15s, background .15s, box-shadow .15s;
     max-width: 150px;
@@ -600,7 +653,7 @@
     box-shadow: 0 3px 12px rgba(59,111,224,.35);
   }
   .hamburger span, .hamburger span::before, .hamburger span::after {
-    content: ""; display: block; width: 20px; height: 2.5px; background: #fff;
+    content: ""; display: block; width: 20px; height: 2.5px; background: var(--card);
     border-radius: 2px; position: relative; transition: all .2s;
   }
   .hamburger span::before { position: absolute; top: -7px; }
@@ -632,6 +685,7 @@
       <button class="home-btn" id="searchBtn" style="margin-top:6px"><span class="home-ico">🔍</span>搜索答案</button>
       <button class="home-btn" id="exportBtn" style="margin-top:2px"><span class="home-ico">💾</span>导出状态（备份）</button>
       <button class="home-btn" id="importBtn" style="margin-top:2px"><span class="home-ico">📥</span>导入状态（恢复）</button>
+      <button class="home-btn" id="themeBtn" style="margin-top:6px"><span class="home-ico" id="themeIco">🌙</span>深色模式 <span id="themeState" style="margin-left:auto;font-size:11px;color:var(--muted)">关</span></button>
       <input type="file" id="importFile" accept="application/json,.json" style="display:none">
     </div>
     <div class="nav-tools">
@@ -1270,15 +1324,14 @@ const CHAPTERS = [
         ]
       },
       {
-        title: "More OS Management Tasks",
+        title: "OS Management Tasks",
         page: "Pages 31-32",
         questions: [
           { q: "Describe memory management (protection, optimisation, organisation).", a: "<span class='def'>Memory protection</span>: prevents two processes occupying the same area of RAM at the same time.<br><span class='def'>Memory optimisation</span>:<ul><li>Controls movement of data between RAM, processor and secondary memory</li><li>Stores data of all currently-running programs concurrently in RAM</li><li>Reclaims unused blocks of RAM</li><li>Makes efficient and fair usage of memory</li></ul><span class='def'>Memory organisation</span>:<ul><li>Manages virtual memory, paging and segmentation</li><li>RAM assigned into blocks</li><li>Allocates memory to processes dynamically</li></ul>" },
           { q: "Describe process management.", a: "<ul><li>Manages scheduling of processes — decides which process runs next</li><li>Allows multi-tasking — one process paused while another continues</li><li>Ensures fair access, handles priorities and interrupts</li><li>Allocates resources to processes that require them</li><li>Enables sharing of data between processes</li><li>Prevents interference between processes</li></ul>" },
           { q: "Describe file management.", a: "<ul><li>Divides secondary storage space into file allocation units</li><li>Allocates space on secondary storage to particular files</li><li>Maintains the directory structure</li><li>Specifies tasks that can be performed e.g. open/close/delete/copy/create/move</li><li>Provides file naming conventions</li></ul>" },
           { q: "Describe hardware (peripheral/device) management.", a: "<ul><li>Installs device drivers to allow communication between peripherals and the computer</li><li>Sends data to output devices and receives data from input devices</li><li>Handles buffers to ensure smooth transfer between devices at different speeds (buffer management)</li><li>Manages interrupts from devices</li></ul>" },
-          { q: "Describe security management.", a: "<ul><li>Allows the user to create accounts and passwords to ensure privacy</li><li>Validates user and process authenticity</li><li>Prevents illegal intrusion</li><li>Provides security features e.g. upgrades firewall/anti-malware, communicates with the firewall to check all traffic</li><li>Carries out operating system updates</li></ul>" },
-          { q: "Describe error detection and recovery management.", a: "<ul><li>Deals with interrupts</li><li>Deals with runtime errors generated by software</li><li>Deals with hardware faults</li><li>Produces error diagnostic messages</li></ul>" }
+          { q: "Describe security management.", a: "<ul><li>Allows the user to create accounts and passwords to ensure privacy</li><li>Validates user and process authenticity</li><li>Prevents illegal intrusion</li><li>Provides security features e.g. upgrades firewall/anti-malware, communicates with the firewall to check all traffic</li><li>Carries out operating system updates</li></ul>" }
         ]
       },
       {
@@ -1288,8 +1341,10 @@ const CHAPTERS = [
           { q: "Define a utility.", a: "An additional program that is part of the operating system, helping the user to configure and maintain the computer system." },
           { q: "Describe the virus checker.", a: "Makes more RAM available for programs to run by removing replicating software." },
           { q: "Describe the disk formatter.", a: "<ul><li>Prepares a disk for initial use</li><li>Partitions the disk into logical drives</li><li>Sets up a new file system on the disk</li><li>Deletes all data by full formatting</li></ul>" },
-          { q: "Describe disk contents analysis/repair software and defragmentation.", a: "<span class='def'>Disk contents analysis/repair</span>:<ul><li>Checks for errors</li><li>Identifies and marks bad (corrupted) sectors to prevent access</li><li>Restores corrupted files and corrects identified errors</li><li>Reduces access time by optimising storage</li></ul><span class='def'>Defragmentation</span>:<ul><li>A disk can be fragmented by partial deletion of small files</li><li>Finds fragmented files and rearranges blocks so they are contiguous</li><li>Creates large areas of contiguous free space</li><li>Accessing files is faster — no need to search for the next fragment</li></ul>" },
-          { q: "Describe file compression and back-up software.", a: "<span class='def'>File compression</span>:<ul><li>Reduces file size using algorithms to save storage space and memory</li><li>Can be lossy or lossless</li><li>Reduces transmission time</li></ul><span class='def'>Back-up software</span>:<ul><li>Allows data to be restored/retrieved when lost</li><li>Automatically takes copies of data at regular intervals</li><li>Allows the user to set an off-site backup</li></ul>" }
+          { q: "Describe disk contents analysis/repair software.", a: "<ul><li>Checks for errors</li><li>Identifies and marks bad (corrupted) sectors to prevent access</li><li>Restores corrupted files and corrects identified errors</li><li>Reduces access time by optimising storage</li></ul>" },
+          { q: "Describe defragmentation.", a: "<ul><li>A disk can be fragmented by partial deletion of small files</li><li>Finds fragmented files and rearranges blocks so they are contiguous</li><li>Creates large areas of contiguous free space</li><li>Accessing files is faster — no need to search for the next fragment</li></ul>" },
+          { q: "Describe file compression.", a: "<ul><li>Reduces file size using algorithms to save storage space and memory</li><li>Can be lossy or lossless</li><li>Reduces transmission time</li></ul>" },
+          { q: "Describe back-up software.", a: "<ul><li>Allows data to be restored/retrieved when lost</li><li>Automatically takes copies of data at regular intervals</li><li>Allows the user to set an off-site backup</li></ul>" }
         ]
       },
       {
@@ -1328,7 +1383,16 @@ const CHAPTERS = [
           { q: "What is auto-indentation / formatting in an IDE?", a: "It formats code as it is typed so the structure is clear." },
           { q: "What is single stepping in an IDE?", a: "Executing one line at a time to see the effect of each statement." },
           { q: "What are breakpoints in an IDE?", a: "They stop code at a set point so variable contents can be checked." },
-          { q: "What is the report window in an IDE?", a: "It shows variable values and how they change during execution." }
+          { q: "What is the report window in an IDE?", a: "It shows variable values and how they change during execution." },
+          { q: "Which IDE feature suggests code as the user types, showing options to complete statements?", a: "<span class='def'>Context-sensitive prompts</span>." },
+          { q: "Which IDE feature corrects spelling mistakes as the user types?", a: "<span class='def'>Auto-correct</span>." },
+          { q: "Which IDE feature highlights syntax errors as code is entered (initial error detection)?", a: "<span class='def'>Dynamic syntax check</span>." },
+          { q: "Which IDE feature uses coloured code keywords to identify key terms and errors?", a: "<span class='def'>Pretty-printing</span>." },
+          { q: "Which IDE feature hides code that is not currently being worked on?", a: "<span class='def'>Expand/collapse code blocks</span>." },
+          { q: "Which IDE feature formats code as it is typed so the structure is clear?", a: "<span class='def'>Auto-indentation / formatting</span>." },
+          { q: "Which IDE feature executes one line at a time to see the effect of each statement?", a: "<span class='def'>Single stepping</span>." },
+          { q: "Which IDE feature stops code at a set point so variable contents can be checked?", a: "<span class='def'>Breakpoints</span>." },
+          { q: "Which IDE feature shows variable values and how they change during execution?", a: "<span class='def'>Report window</span>." }
         ]
       }
     ]
@@ -1356,7 +1420,12 @@ const CHAPTERS = [
           { q: "What is spyware? How does it behave?", a: "Malicious software that sends data gathered from the user's computer to a third party." },
           { q: "What do viruses and spyware have in common?", a: "<ul><li>Both malicious software</li><li>Installed without the user's acknowledgement</li><li>Can be embedded in / pretend to be legitimate software when downloaded</li><li>Can run in the background</li></ul>" },
           { q: "Define hacking.", a: "Illegal and unauthorised access without the user's acknowledgement, with malicious intent." },
-          { q: "What are the aims of hacking?", a: "<ul><li>Delete/damage data</li><li>Access confidential data, causing financial loss</li><li>Remotely control devices, stopping them from working</li></ul>" }
+          { q: "What are the aims of hacking?", a: "<ul><li>Delete/damage data</li><li>Access confidential data, causing financial loss</li><li>Remotely control devices, stopping them from working</li></ul>" },
+          { q: "How can hacking be prevented?", a: "<ul><li>Strong passwords / two-factor authentication (2FA)</li><li>Firewall</li><li>Proxy server</li><li>Encryption</li><li>Keep software updated / patch known vulnerabilities</li><li>Least privilege</li></ul>" },
+          { q: "How can a virus be prevented?", a: "<ul><li>Antivirus software with up-to-date signature definitions</li><li>Heuristic detection</li><li>Do not open unknown email attachments</li><li>Firewall</li></ul>" },
+          { q: "How can spyware be prevented?", a: "<ul><li>Anti-spyware software</li><li>Firewall (blocks data being sent out)</li><li>Avoid installing free/unknown software</li><li>Do not click suspicious pop-ups</li></ul>" },
+          { q: "How can phishing be prevented?", a: "<ul><li>Check the sender / hover over links to verify the URL</li><li>Type the address directly instead of clicking links</li><li>User education</li></ul>" },
+          { q: "How can pharming be prevented?", a: "<ul><li>Use HTTPS / digital certificates (SSL/TLS) to verify the site</li><li>Check the padlock & certificate</li><li>Trusted DNS server</li><li>Updated antivirus</li></ul>" }
         ]
       },
       {
@@ -1442,7 +1511,12 @@ const CHAPTERS = [
         page: "Pages 42-43",
         questions: [
           { q: "Describe the general process of AI.", a: "<ul><li>The AI program is trained by a large amount of samples</li><li>Information/past experience/rules are stored</li><li>AI learns from previous mistakes — stores successful and unsuccessful actions</li><li>Analyses patterns</li><li>Predicts / looks ahead</li><li>Changes future choices to repeat successful actions and avoid unsuccessful ones</li></ul><span class='eg'>This process can be used in board game playing</span>" },
-          { q: "Describe image recognition, voice/speech recognition and natural language recognition.", a: "<span class='def'>Image recognition</span>:<ul><li>Trained to identify features of objects using many images</li><li>Stores patterns of the object; captures/stores each frame</li><li>Analyses images for features/shapes; matches pixels to expected features</li></ul><span class='eg'>Applications: facial recognition, car registration numbers, CCTV, camera auto-focus, police identifying wanted people</span><br><span class='def'>Voice/speech recognition</span>: identifies a speaker; sound recorded, analysed and compared to a database of words.<br><span class='eg'>Applications: food ordering, spoken interface</span><br><span class='def'>Natural language recognition</span>: combines words, compared to known sentences, matches the most likely sentence.<br><span class='eg'>Application: food ordering</span>" },
+          { q: "Describe image recognition.", a: "<ul><li>Trained to identify features of objects using many images</li><li>Stores patterns of the object; captures/stores each frame</li><li>Analyses images for features/shapes; matches pixels to expected features</li></ul>" },
+          { q: "Give applications of image recognition.", a: "<ul><li>Facial recognition</li><li>Car registration numbers</li><li>CCTV</li><li>Camera auto-focus</li><li>Police identifying wanted people</li></ul>" },
+          { q: "Describe voice/speech recognition.", a: "<ul><li>Identifies a speaker</li><li>Sound is recorded, analysed and compared to a database of words</li></ul>" },
+          { q: "Give applications of voice/speech recognition.", a: "<ul><li>Food ordering</li><li>Spoken interface</li></ul>" },
+          { q: "Describe natural language recognition.", a: "<ul><li>Combines words</li><li>Compared to known sentences</li><li>Matches the most likely sentence</li></ul>" },
+          { q: "Give an application of natural language recognition.", a: "Food ordering." },
           { q: "Describe the social, economic and environmental impact of AI.", a: "<span class='def'>Social</span>:<ul><li>Privacy issues — people dislike data being stored (facial recognition)</li><li>Individuals feel safer due to reduced crime</li></ul><span class='def'>Economic</span>:<ul><li>Cost reduction — time saved, AI cheaper than human labour</li><li>Increased profits — higher productivity and cost reduction lower prices, more customers</li></ul><span class='def'>Environmental</span>:<ul><li>Natural resources conserved — AI more accurate at detecting pollution</li><li>More renewable energy — AI predicts weather more accurately</li></ul>" }
         ]
       }
@@ -1709,6 +1783,26 @@ function loadState() {
 
 loadState();
 
+// --- Theme (dark mode) ---
+const THEME_KEY = 'csp1_review_theme';
+function applyTheme(dark) {
+  document.body.classList.toggle('dark', dark);
+  const ico = document.getElementById('themeIco');
+  const state = document.getElementById('themeState');
+  if (ico) ico.textContent = dark ? '☀️' : '🌙';
+  if (state) state.textContent = dark ? '开' : '关';
+  try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+}
+function initTheme() {
+  let dark = false;
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved) dark = (saved === 'dark');
+    else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) dark = true;
+  } catch (e) {}
+  applyTheme(dark);
+}
+
 // --- Export / Import (方案B：跨浏览器 / 跨设备迁移与备份) ---
 function exportState() {
   const data = {
@@ -1774,6 +1868,12 @@ document.getElementById('importFile').addEventListener('change', (e) => {
   const file = e.target.files[0];
   if (file) importState(file);
   e.target.value = ''; // allow re-selecting the same file
+});
+
+// Theme toggle
+initTheme();
+document.getElementById('themeBtn').addEventListener('click', () => {
+  applyTheme(!document.body.classList.contains('dark'));
 });
 
 document.getElementById('totalQ').textContent = totalQuestions;
